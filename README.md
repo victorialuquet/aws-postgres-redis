@@ -35,38 +35,35 @@ Este é um **showcase prático** para workshops de engenharia de dados, demonstr
 
 ```mermaid
 graph TB
-    subgraph Internet
-        Client[Cliente]
+    subgraph INT[Internet]
+        CLI[Client]
     end
 
-    subgraph AWS Cloud
-        subgraph Application Layer
-            ALB[Load balancer]
-            API[FastAPI]
+    subgraph CLOUD[AWS Cloud]
+        subgraph APP[Application]
+            ALB[ALB]
+            API[API]
         end
 
-        subgraph Data Layer
-            Redis[(Redis<br/>ElastiCache<br/><br/>)]
-            PG[(PostgreSQL<br/>RDS<br/>)]
+        subgraph DATA[Data]
+            REDIS[(Redis)]
+            PG[(PostgreSQL)]
         end
 
-        subgraph Monitoring
+        subgraph MON[Monitor]
             CW[CloudWatch]
         end
     end
 
-    Client -->|HTTPS| ALB
+    CLI -->|HTTPS| ALB
     ALB --> API
-
-    API -.->|Cache Hit<br/>~1ms| Redis
-
-    API -->|Cache Miss<br/>~50ms| PG
-
+    API -.->|Hit 1ms| REDIS
+    API -->|Miss 50ms| PG
     API --> CW
-    Redis -.-> CW
+    REDIS -.-> CW
     PG -.-> CW
 
-    style Redis fill:#ff6b6b
+    style REDIS fill:#ff6b6b
     style PG fill:#4dabf7
     style API fill:#51cf66
     style ALB fill:#ffd43b
